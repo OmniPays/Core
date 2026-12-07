@@ -11,10 +11,21 @@ const directory = isVercel
   : "/workspace/.soroban";
 
   
+const ALLOWED_NETWORKS = new Set(["mainnet", "testnet", "standalone", "futurenet"]);
+const ALLOWED_CONTRACT_NAMES = new Set(["factory", "router"]);
+
 app.use(cors());
 
 app.get("/", (req, res) => {
   res.send(`healthy`);
+});
+
+app.get("/api/health", (req, res) => {
+  res.status(200).json({
+    status: "ok",
+    service: "omnipays-core-address-api",
+    timestamp: new Date().toISOString(),
+  });
 });
   
 app.get("/api/tokens", (req, res) => {
