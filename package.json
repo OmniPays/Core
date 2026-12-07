@@ -10,7 +10,8 @@
     "deploy": "yarn build && node dist/scripts/deploy.js",
     "upload": "node dist/scripts/upload_addresses.js",
     "trustline": "yarn build && node dist/scripts/set_trustlines.js",
-    "seeTrustline": "yarn build && node dist/scripts/see_trustlines.js"
+    "seeTrustline": "yarn build && node dist/scripts/see_trustlines.js",
+    "typecheck": "tsc --noEmit"
   },
   "license": "MIT",
   "devDependencies": {
