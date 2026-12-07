@@ -56,7 +56,12 @@ app.get("/api/:network/:contractName", (req, res) => {
   const contractsFile = `${directory}/${network}.contracts.json`;
 
   if (fs.existsSync(contractsFile)) {
-    const contractsData = JSON.parse(fs.readFileSync(contractsFile, 'utf8'));
+    let contractsData;
+    try {
+      contractsData = JSON.parse(fs.readFileSync(contractsFile, 'utf8'));
+    } catch (error) {
+      return res.status(500).send({ error: "invalid contracts file" });
+    }
 
     // Check if the contract name exists in the "ids" section
     if (contractsData.ids && contractsData.ids[contractName]) {
