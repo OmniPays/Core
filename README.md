@@ -1,6 +1,9 @@
 # OmniPays Core
 
-OmniPays Core is a constant-product automated market maker (AMM) for Stellar Soroban. The protocol deploys a factory that registers liquidity pools at deterministic addresses, a pair contract that holds reserves and mints LP shares, and a router that is the safe user-facing entry point for liquidity and multi-hop swaps. A shared library crate provides quote math and pair address derivation, and a small Express API publishes the deployed addresses and token lists as JSON.
+[![Contracts CI](https://github.com/OmniPays/Core/actions/workflows/contracts-ci.yml/badge.svg)](https://github.com/OmniPays/Core/actions/workflows/contracts-ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+OmniPays Core is the constant-product automated market maker (AMM) protocol for OmniPays on Stellar/Soroban. It includes the factory, pair, router, and library contracts, plus deployment tooling and an address API that publishes deployed contract metadata.
 
 The Rust contracts live under `contracts/`; TypeScript deployment, seeding, address publishing and manual testing tooling live under `scripts/` and `utils/`. Protocol documentation is available at [docs.soroswap.finance](https://docs.soroswap.finance/).
 
