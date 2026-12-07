@@ -8,6 +8,7 @@
 
 - `GET /` — plain health response (`healthy`)
 - `GET /api/health` — JSON health/status payload
+- `GET /api/ready` — readiness check for required published JSON files
 - `GET /api/tokens` — returns `public/tokens.json` (or `.soroban/tokens.json` locally)
 - `GET /api/random_tokens` — returns `public/random_tokens.json`
 - `GET /api/:network/:contractName` — returns `{ "address": "..." }` for a contract in `<network>.contracts.json`
