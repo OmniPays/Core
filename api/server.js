@@ -27,6 +27,17 @@ app.get("/api/health", (req, res) => {
     timestamp: new Date().toISOString(),
   });
 });
+
+app.get("/api/ready", (req, res) => {
+  const required = ["mainnet.contracts.json", "testnet.contracts.json", "tokens.json"];
+  const missing = required.filter((file) => !fs.existsSync(path.join(directory, file)));
+  const ready = missing.length === 0;
+  res.status(ready ? 200 : 503).json({
+    status: ready ? "ready" : "degraded",
+    missing,
+    timestamp: new Date().toISOString(),
+  });
+});
   
 app.get("/api/tokens", (req, res) => {
   const tokensFile = path.join(directory, "tokens.json");
