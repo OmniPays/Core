@@ -50,6 +50,9 @@ app.get("/api/random_tokens", (req, res) => {
   
 app.get("/api/:network/:contractName", (req, res) => {
   const { network, contractName } = req.params;
+  if (!ALLOWED_NETWORKS.has(network) || !ALLOWED_CONTRACT_NAMES.has(contractName)) {
+    return res.status(400).send({ error: "invalid network or contract name" });
+  }
   const contractsFile = `${directory}/${network}.contracts.json`;
 
   if (fs.existsSync(contractsFile)) {
