@@ -1,65 +1,29 @@
-# Address API Module
-
-> **Living document.** Read this before modifying the module. Update it in the same change whenever the routes, the served files, or the Vercel config change.
-
-**Source:** `api/`, `public/`, `vercel.json` · **Last verified:** 2026-11-24
+# Address API
 
 ## Purpose
 
-A minimal Express service that publishes the deployed contract addresses and token lists as JSON over HTTP. It is the protocol's address registry for anything outside this repo. It has no database and no logic beyond reading files: the data comes from `public/`, which is populated by `yarn upload` (see [deploy-tooling.md](deploy-tooling.md)).
-
-## Structure
-
-| File | Purpose |
-|---|---|
-| `api/server.js` | The whole service, CommonJS Express app. |
-| `api/package.json` | Its own dependency set, separate from the repo root. |
-| `vercel.json` | Vercel build and routing config. |
-| `public/<network>.contracts.json` | `{ ids, hashes }` per network, currently `mainnet` and `testnet`. |
-| `public/tokens.json`, `public/random_tokens.json` | Token lists served verbatim. |
-| `public/backup-<timestamp>/` | Timestamped snapshots written by `yarn upload`, named `backup-YYYY-MM-DD-HHmmssSSS`. |
-| `public/mainnet-deployment-2024-03/` | Archived optimized WASM for the mainnet deployment. |
+`api/server.js` serves published OmniPays Core deployment metadata as JSON for clients and tooling.
 
 ## Endpoints
 
-| Method | Path | Handler | Notes |
-|---|---|---|---|
-| GET | `/` | `api/server.js:16` | Returns `healthy`. |
-| GET | `/api/tokens` | `api/server.js:20` | Sends `tokens.json`, 404 if missing. |
-| GET | `/api/random_tokens` | `api/server.js:30` | Sends `random_tokens.json`, 404 if missing. |
-| GET | `/api/:network/:contractName` | `api/server.js:40` | Reads `<network>.contracts.json` and returns `{ address }` from its `ids` map (`:51`). 404 if the file or the name is missing. |
+- `GET /` — plain health response (`healthy`)
+- `GET /api/health` — JSON health/status payload
+- `GET /api/tokens` — returns `public/tokens.json` (or `.soroban/tokens.json` locally)
+- `GET /api/random_tokens` — returns `public/random_tokens.json`
+- `GET /api/:network/:contractName` — returns `{ "address": "..." }` for a contract in `<network>.contracts.json`
 
-All JSON responses set `Cache-Control: no-store` (`api/server.js:23`, `:33`, `:49`). CORS is open to all origins (`api/server.js:14`).
+## Validation and safety
 
-## Key behavior
+- `network` is limited to `mainnet`, `testnet`, `standalone`, `futurenet`.
+- `contractName` is limited to `factory` and `router`.
+- JSON parse errors return `500` with a generic error payload.
+- Responses are served with `Cache-Control: no-store`.
 
-- **Directory switch** (`api/server.js:8`): when `process.env.VERCEL === "1"` it serves from `<repo>/public`, otherwise from the absolute path `/workspace/.soroban`. That second path only exists inside the docker container from `scripts/quickstart.sh`.
-- **Vercel routing** (`vercel.json:10`): `/static/(.*)` maps to `/public/$1`, everything else to `api/server.js`. Only `api/*.js` is built (`vercel.json:5`).
-- **Local serving**: `scripts/serve_with_docker.sh` runs a `node:18.18.2` container named `soroswapCoreApi` on the `soroban-network` docker network, publishes port 8010, installs `api/` dependencies and starts the server (`scripts/serve_with_docker.sh:27`, `:42`).
+## Local run
 
-## Deployed addresses currently recorded
+```bash
+yarn build
+yarn start
+```
 
-From `public/mainnet.contracts.json:2`: factory `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2`, router `CAG5LRYQ5JVEUI5TEID72EYOVX44TTUJT5BQR2J6J77FH65PCCFAJDDH`, plus WASM hashes for pair, factory, router and token (`:6`).
-
-From `public/testnet.contracts.json:2`: factory `CDP3HMUH6SMS3S7NPGNDJLULCOXXEPSHY4JKUKMBNQMATHDHWXRRJTBY`, router `CCJUD55AG6W5HAI5LRVNKAE5WDP5XGZBUDS5WNTIVDU7O264UZZE7BRD`.
-
-Pair addresses are not recorded here. They are derived deterministically, see `contracts/library/src/tokens.rs:62`.
-
-## Dependencies
-
-- `api/package.json:8` declares this service's own dependencies (`cors`, `express`, `dotenv`, `vercel`), so `yarn` must be run inside `api/` as well as at the repo root (`scripts/serve_with_docker.sh:42`).
-- Data files come from `scripts/upload_addresses.ts`.
-- Consumers: anything outside this repo that needs Soroswap's mainnet or testnet addresses. The repo itself records no consumer, so which Soroswap services read it cannot be verified from here.
-
-## Gotchas and invariants
-
-- **`public/` is committed on purpose.** The README's "Deploy and publish addresses" section explains that these files must be committed for Vercel to serve them. Editing `public/` by hand desynchronizes it from `.soroban/`; use `yarn upload <network>`.
-- `/api/:network/:contractName` reads only the `ids` map, never `hashes` (`api/server.js:48`). There is no route that exposes WASM hashes.
-- Local mode is hardcoded to `/workspace/.soroban` (`api/server.js:11`), so running `node api/server.js` on a host machine serves 404s for everything.
-- The root `package.json` defines `"start": "node api/server.js"`; inside `api/`, `api/package.json` defines `"start": "node server.js"`. The old `scripts/api/server.js` path did not exist.
-- The README documents `/api/<network>/factory` and `/api/<network>/router`; those work because `factory` and `router` are the keys in the `ids` map, not because the route special cases them.
-- The Vercel project name is `omnipays-core-address-api` (`vercel.json:3`).
-
-## Testing
-
-No tests. Verify by starting the container with `bash scripts/serve_with_docker.sh` and requesting the four routes on port 8010 (`README.md:104`).
+The server listens on port `8010` by default.
