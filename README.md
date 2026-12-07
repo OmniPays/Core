@@ -121,6 +121,13 @@ The protocol was audited by OtterSec; the report is included at [audits/2024-02-
 - Deploy scripts submit real transactions to the selected network. Review `.env`, the target network and the seeding behavior before running them.
 - The in-repo library crate is not the version the router links against; changes to it require publishing and bumping the router dependency.
 
+## Documentation
+
+- [Contributing](CONTRIBUTING.md)
+- [Security](SECURITY.md)
+- [Module docs](docs/modules/README.md)
+- [Address API](docs/modules/address-api.md)
+
 ## Contributing
 
 Open an issue or pull request with the affected module. Before submitting, run `make fmt` and `make test` from `contracts/`, run the relevant Node checks, and update the corresponding living document under `docs/modules/` in the same change. Keep secrets out of commits and do not hand-edit files under `public/`.
