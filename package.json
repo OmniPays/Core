@@ -1,7 +1,7 @@
 {
-  "name": "soroswap-core",
+  "name": "omnipays-core",
   "version": "1.0.0",
-  "description": "Deployment for Soroswap Contracts",
+  "description": "OmniPays Core AMM contracts and deployment tooling for Stellar/Soroban.",
   "type": "module",
   "scripts": {
     "build": "tsc",
