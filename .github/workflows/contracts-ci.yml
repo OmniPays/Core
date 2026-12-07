@@ -27,7 +27,7 @@ jobs:
         crate: [token, pair, library, factory, router]
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install Rust and wasm target
         uses: dtolnay/rust-toolchain@1.85.0
