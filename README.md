@@ -2,8 +2,10 @@
 
 [![Contracts CI](https://github.com/OmniPays/Core/actions/workflows/contracts-ci.yml/badge.svg)](https://github.com/OmniPays/Core/actions/workflows/contracts-ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Node.js](https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white)](#prerequisites)
+[![Rust](https://img.shields.io/badge/rust-1.85-orange?logo=rust&logoColor=white)](#prerequisites)
 
-OmniPays Core is the constant-product automated market maker (AMM) protocol for OmniPays on Stellar/Soroban. It includes the factory, pair, router, and library contracts, plus deployment tooling and an address API that publishes deployed contract metadata.
+OmniPays Core is the constant-product automated market maker (AMM) protocol for OmniPays on Stellar/Soroban. It contains the on-chain factory, pair, router, and library contracts, TypeScript deployment/tooling scripts, and a lightweight address API that publishes deployed contract metadata for downstream services.
 
 The Rust contracts live under `contracts/`; TypeScript deployment, seeding, address publishing and manual testing tooling live under `scripts/` and `utils/`. Protocol documentation is available at [docs.soroswap.finance](https://docs.soroswap.finance/).
 
