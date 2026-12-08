@@ -18,7 +18,7 @@ The Rust contracts live under `contracts/`; TypeScript deployment, seeding, addr
 | Pair — pool reserves, 0.3% swap fee, embedded LP token | `contracts/pair/` | [pair.md](docs/modules/pair.md) |
 | Library — quote math and deterministic pair address derivation | `contracts/library/` | [library.md](docs/modules/library.md) |
 | Test token — standard Soroban token used for local seeding | `contracts/token/` | [token.md](docs/modules/token.md) |
-| Deploy and manual test tooling | `scripts/`, `utils/` | [deploy-tooling.md](docs/modules/deploy-tooling.md) |
+| Deploy and manual test tooling | `scripts/`, `utils/` | [deploy-tooling.md](docs/modules/deploy-tooling.md), [scripts/README.md](scripts/README.md) |
 | Address and token-list JSON API | `api/`, `public/`, `vercel.json` | [address-api.md](docs/modules/address-api.md), [api/README.md](api/README.md) |
 | Module documentation index | `docs/modules/` | [README.md](docs/modules/README.md) |
 
