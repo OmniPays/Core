@@ -14,7 +14,7 @@ const directory = isVercel
 const ALLOWED_NETWORKS = new Set(["mainnet", "testnet", "standalone", "futurenet"]);
 const ALLOWED_CONTRACT_NAMES = new Set(["factory", "router"]);
 
-app.use(cors());
+app.use(cors({ origin: '*', methods: ['GET', 'OPTIONS'] }));
 
 app.get("/", (req, res) => {
   res.status(200).json({
