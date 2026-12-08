@@ -17,7 +17,10 @@ const ALLOWED_CONTRACT_NAMES = new Set(["factory", "router"]);
 app.use(cors());
 
 app.get("/", (req, res) => {
-  res.send(`healthy`);
+  res.status(200).json({
+    status: 'ok',
+    service: 'omnipays-core-address-api',
+  });
 });
 
 app.get("/api/health", (req, res) => {
@@ -36,6 +39,20 @@ app.get("/api/ready", (req, res) => {
     status: ready ? "ready" : "degraded",
     missing,
     timestamp: new Date().toISOString(),
+  });
+});
+
+app.get("/api/version", (req, res) => {
+  const pkgPath = path.join(__dirname, "package.json");
+  let version = "1.0.0";
+  try {
+    const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf8"));
+    version = pkg.version || version;
+  } catch (_) {}
+  res.status(200).json({
+    name: "omnipays-core-address-api",
+    version,
+    networks: Array.from(ALLOWED_NETWORKS),
   });
 });
   
@@ -90,6 +107,6 @@ app.get("/api/:network/:contractName", (req, res) => {
   });
   
 app.listen(port, () => {
-  console.log(`Server running at http://localhost:${port}`);
+  console.log(`[omnipays-core-address-api] listening on http://localhost:${port}`);
 });
   
