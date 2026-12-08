@@ -19,7 +19,7 @@ The Rust contracts live under `contracts/`; TypeScript deployment, seeding, addr
 | Library — quote math and deterministic pair address derivation | `contracts/library/` | [library.md](docs/modules/library.md) |
 | Test token — standard Soroban token used for local seeding | `contracts/token/` | [token.md](docs/modules/token.md) |
 | Deploy and manual test tooling | `scripts/`, `utils/` | [deploy-tooling.md](docs/modules/deploy-tooling.md) |
-| Address and token-list JSON API | `api/`, `public/`, `vercel.json` | [address-api.md](docs/modules/address-api.md) |
+| Address and token-list JSON API | `api/`, `public/`, `vercel.json` | [address-api.md](docs/modules/address-api.md), [api/README.md](api/README.md) |
 | Module documentation index | `docs/modules/` | [README.md](docs/modules/README.md) |
 
 Each contract is an independent Rust crate with its own `Cargo.lock`; there is no Cargo workspace. Build order is `token`, `pair`, `factory`, `library`, `router`, as driven by `contracts/Makefile`.
