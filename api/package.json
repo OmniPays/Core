@@ -1,5 +1,5 @@
 {
-  "name": "soroswap-core-api",
+  "name": "omnipays-core-address-api",
   "version": "1.0.0",
   "scripts": {
     "start": "node server.js"
@@ -10,5 +10,7 @@
     "express": "^4.18.2",
     "dotenv": "^16.4.5",
     "vercel": "^31.0.1"
-  }
+  },
+  "description": "OmniPays Core address and token metadata API",
+  "private": true
 }
